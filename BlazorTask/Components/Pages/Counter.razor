@@ -1,0 +1,20 @@
+﻿
+@page "/Counter"
+@rendermode InteractiveServer
+<h3>Counter APP</h3>
+<p>CurrentCount : @Countvalue</p>
+<button @onclick="IncrementCount">Increment</button>
+<button @onclick="DecrementCount">Decrement</button>
+	
+@code {
+	private int Countvalue=0;
+	  
+	private void IncrementCount()
+	{
+		Countvalue++;
+	}
+	private void DecrementCount()
+	{
+		Countvalue--;
+    }
+}

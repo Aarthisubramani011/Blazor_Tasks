@@ -1,0 +1,40 @@
+﻿@page "/todo"
+@rendermode InteractiveServer 
+<h3>Todo</h3>
+<input id="todo-item" @bind-value=@todo/>
+<button @onclick="AddTodo">AddTodo</button>
+@if (@Todos.Any())
+{
+	<ul>
+		@foreach(var item in @Todos){
+			<li>
+				<input type="checkbox" />
+				<span>@item</span>
+				<button @onclick="() => DeleteTodo(item)">Delete</button>
+
+			</li>
+		}
+	</ul>
+	
+}
+@code {
+	private string? todo="";
+	public List<string> Todos = new List<string>();
+	private bool _Addtodo = false;
+
+	private void AddTodo()
+	{
+		_Addtodo = true;
+		if (!string.IsNullOrWhiteSpace(todo))
+		{
+			Todos.Add(todo);
+			todo = "";
+		}
+
+	}
+	private void DeleteTodo(string item)
+	{
+		Todos.Remove(item);
+	}
+
+}

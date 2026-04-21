@@ -1,0 +1,31 @@
+## Visual Studio Build Results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+
+## Visual Studio Cache and User Settings
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Blazor Specific and Static Assets
+# Only uncomment the line below if you have tasks that dynamically generate your wwwroot files
+# wwwroot/
+
+## NuGet Packages
+*.nupkg
+**/packages/*
+!**/packages/build/
+
+## OS and Miscellaneous
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

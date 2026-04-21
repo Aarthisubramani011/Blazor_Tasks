@@ -1,0 +1,47 @@
+﻿@page "/UserProfile"
+@rendermode InteractiveServer
+<h3>Userprofile</h3>
+<div>
+	<p>UserName : @Uname</p>
+	<p>Name: @Name</p>
+	<p>Email: @Email</p>
+	<p>DOB:@Dob.ToString("dd-MM-yyyy")</p>
+	<button @onclick="EditUserDetail">Edit</button>
+</div>
+@if (_isEdit)
+{
+	<label for="Uname"> Username</label>
+	<input id="Uname" name="Uname" @bind-value ="@Uname" />
+
+	<label for="Name">Name</label>
+	<input id="Name" name="Name" @bind-value ="@Name" />
+
+	<label for="Email">Email</label>
+	<input id="Email" name="Email" type="email" @bind-value="@Email" />
+
+	<label for="Dob">DOB</label>
+	<input id="Dob" name="Dob" type="date" @bind-value="@Dob"/>
+
+	<button @onclick ="SaveUserDetail"> Save </button>
+}
+
+
+@code {
+	private bool _isEdit=false ;
+	private string Uname = "Pikachu_2839";
+	private string Name = "Aarthi";
+	private string Email = "aarthisubramani@gmail.com";
+	private DateTime Dob = DateTime.ParseExact("10-08-2005", "dd-MM-yyyy", null);
+
+	void EditUserDetail()
+	{
+		_isEdit = true;
+
+	}
+	void SaveUserDetail()
+	{
+		_isEdit = false;
+		StateHasChanged();
+	}
+
+}

@@ -1,0 +1,15 @@
+﻿@page "/gmail"
+@using BlazorTask.Services
+@rendermode InteractiveServer
+@inject IEmailService EmailService
+
+
+<h3>Gmail</h3>
+<button @onclick="Send">Send Email</button>
+
+@code {
+    void Send()
+    {
+        EmailService.SendEmail();
+    }
+}

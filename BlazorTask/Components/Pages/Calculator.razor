@@ -1,0 +1,49 @@
+﻿@page "/Calculator"
+
+@rendermode InteractiveServer
+<h3>calculator</h3>
+
+<label for="input1">Input1</label>
+<input id="input1" name="input1" @bind="input1" min ="0"type="number"/>
+<label for="input2">Input2</label>
+<input id="input2" name="input2" @bind="input2" min="0" type="number" />
+
+<select @bind="operation">
+	<option value=""> --Select operation--</option>
+	<option value="Add" >+</option>
+	<option value="Sub">-</option>
+	<option value="Mul">*</option>
+	<option value="Div">/</option>
+</select>
+<p>@result</p>
+@code {
+	private string? operation;
+	private decimal result;
+	private int input1;
+	private int input2;
+
+	private void OnOperationChange(ChangeEventArgs e)
+	{ 
+
+		switch (operation)
+		{
+			case "Add":
+				result = input1 + input2;
+				break;
+			case "Sub":
+
+				result = input1 - input2;
+				break;
+			case "Mul":
+				result = input1 * input2;
+
+				break;
+			case "Div":
+				result = input1 / input2;
+				break;
+
+
+		}
+	}
+
+}

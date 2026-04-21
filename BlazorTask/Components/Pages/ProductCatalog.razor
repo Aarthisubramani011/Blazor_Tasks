@@ -1,0 +1,54 @@
+﻿@page "/ProductCatalog"
+@rendermode InteractiveServer
+
+<h3>Product Catalog</h3>
+
+<button @onclick="addproduct">Add Product</button>
+
+@if (Isadd)
+{
+    <InputFile OnChange="HandleImageUpload" />
+    <input type="text" placeholder="Product Description" @bind="productDescription" />
+    <button @onclick="createcard">Add</button>
+}
+
+@if (IsaddCard)
+{
+    <div class="Container">
+        <div class="card">
+            @if (!string.IsNullOrEmpty(productImageBase64))
+            {
+                <img src="@($"data:image/png;base64,{productImageBase64}")" alt="Product Image" />
+            }
+            <p>@productDescription</p>
+        </div>
+    </div>
+}
+
+@code {
+    private string? productDescription ;
+    private IBrowserFile? productImage;
+    private string? productImageBase64;
+    private bool Isadd = false;
+    private bool IsaddCard = false;
+
+    void addproduct()
+    {
+        Isadd = true;
+    }
+
+    async Task HandleImageUpload(InputFileChangeEventArgs e)
+    {
+        productImage = e.File;
+        var buffer = new byte[productImage.Size];
+        await productImage.OpenReadStream(maxAllowedSize: 1024 * 1024).ReadAsync(buffer);
+
+        productImageBase64 = Convert.ToBase64String(buffer);
+    }
+
+    void createcard()
+    {
+        IsaddCard = true;
+        Isadd = false;
+    }
+}
