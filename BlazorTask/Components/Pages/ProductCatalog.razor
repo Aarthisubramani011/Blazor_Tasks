@@ -1,16 +1,37 @@
 ﻿@page "/ProductCatalog"
 @rendermode InteractiveServer
+@using BlazorTask.Model
+@using BlazorTask.Services
 
-<h3>Product Catalog</h3>
+<div class="Header">
+    <h3>Product Catalog</h3>
 
-<button @onclick="addproduct">Add Product</button>
+    <button @onclick="addproduct">Add Product</button>
+</div>
 
-@if (Isadd)
+<div>
+    <h3>
+        Products
+    </h3>
+    <ul>
+        @foreach (var product in Products)
+        {
+          <li>
+                @product.Name - @product.Price
+    </li>
+           
+        }
+    </ul>
+</div>
+@* @if (Isadd)
 {
-    <InputFile OnChange="HandleImageUpload" />
-    <input type="text" placeholder="Product Description" @bind="productDescription" />
-    <button @onclick="createcard">Add</button>
-}
+   <div class="addcard">
+        <InputFile OnChange="HandleImageUpload" />
+        <input type="text" placeholder="Product Description" @bind="productDescription" />
+        <button @onclick="createcard">Add</button>
+   </div>
+    
+} *@
 
 @if (IsaddCard)
 {
@@ -29,8 +50,18 @@
     private string? productDescription ;
     private IBrowserFile? productImage;
     private string? productImageBase64;
-    private bool Isadd = false;
-    private bool IsaddCard = false;
+    protected bool Isadd = false;
+    protected bool IsaddCard = false;
+
+    private List<Product> Products = new();
+    private ProductService ProductService = new();
+
+
+    protected override void OnInitialized()
+    {
+        var Productslist = ProductService.GetAll();
+        Console.WriteLine("Product Loaded");
+    }
 
     void addproduct()
     {
